@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-rajdhani: "Rajdhani", sans-serif;
+  --font-share: "Share Tech Mono", monospace;
+  
+  --color-cyber-dark: #03060f;
+  --color-cyber-gray: #090e1a;
+  --color-cyber-panel: #060b13;
+  --color-cyber-cyan: #00f3ff;
+  --color-cyber-purple: #bc3bfb;
+  --color-cyber-orange: #ff7b00;
+  --color-cyber-green: #00ff66;
+  --color-cyber-red: #ff3333;
+}
+
+@layer utilities {
+  .glow-text-cyan {
+    text-shadow: 0 0 8px rgba(0, 243, 255, 0.6), 0 0 20px rgba(0, 243, 255, 0.2);
+  }
+  
+  .glow-text-purple {
+    text-shadow: 0 0 8px rgba(188, 59, 251, 0.6), 0 0 20px rgba(188, 59, 251, 0.2);
+  }
+
+  .glow-text-orange {
+    text-shadow: 0 0 8px rgba(255, 123, 0, 0.6), 0 0 20px rgba(255, 123, 0, 0.2);
+  }
+
+  .glow-text-green {
+    text-shadow: 0 0 8px rgba(0, 255, 102, 0.6), 0 0 20px rgba(0, 255, 102, 0.2);
+  }
+
+  .glow-text-red {
+    text-shadow: 0 0 8px rgba(255, 51, 51, 0.6), 0 0 20px rgba(255, 51, 51, 0.2);
+  }
+
+  .glow-border-cyan {
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.15), inset 0 0 10px rgba(0, 243, 255, 0.05);
+  }
+
+  .glow-border-purple {
+    box-shadow: 0 0 15px rgba(188, 59, 251, 0.25), inset 0 0 10px rgba(188, 59, 251, 0.05);
+  }
+
+  .glow-border-orange {
+    box-shadow: 0 0 10px rgba(255, 123, 0, 0.15), inset 0 0 10px rgba(255, 123, 0, 0.05);
+  }
+
+  .glow-border-green {
+    box-shadow: 0 0 10px rgba(0, 255, 102, 0.15), inset 0 0 10px rgba(0, 255, 102, 0.05);
+  }
+}
+
+body {
+  background-color: var(--color-cyber-dark);
+  color: #e2e8f0;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar for cyber deck feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040814;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #111a30;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyber-cyan);
+  box-shadow: 0 0 8px var(--color-cyber-cyan);
+}
+
+/* Sci-fi scanner overlay effect (disabled to keep letters crisp) */
+.cyber-scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: transparent;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes scanline-anim {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.cyber-scanner::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: rgba(0, 243, 255, 0.1);
+  box-shadow: 0 0 8px rgba(0, 243, 255, 0.4);
+  top: 0;
+  left: 0;
+  animation: scanline-anim 6s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Grid overlay background */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(10, 20, 40, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 20, 40, 0.3) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+@keyframes slide-in-right {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
