@@ -20,7 +20,7 @@ interface DashboardViewProps {
 
 // ─── Compact probability bar ──────────────────────────────────────────────────
 const ProbRow = ({
-  cls, label, pct, color,
+  cls, pct, color,
 }: { cls: string; label: string; pct: number; color: string }) => (
   <div className="flex items-center gap-2">
     <span className="font-orbitron text-[9px] font-black w-4 shrink-0" style={{ color }}>{cls}</span>
@@ -77,7 +77,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   hel10sData,
   magData,
   solexsRange,
-  hel10sRange,
+  // hel10sRange,
   setSolexsRange,
   setHel10sRange,
   onNavigate,
